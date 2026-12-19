@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "ConnectionStrings__Tracker": "Host=localhost;Port=5432;Database=tracker;Username=tracker;Password=tracker",
+    "Ingest__Formats": "gen9ou",
+    "Ingest__StatsSchedule": "0 0 6 * * *",
+    "Ingest__ReplaySchedule": "0 0 */4 * * *"
+  }
+}

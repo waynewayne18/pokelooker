@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+.cache/
+local.settings.json
+node_modules/
+web/dist/
+tools/names/node_modules/
+.env
+.env.local
+*.tsbuildinfo

@@ -1,0 +1,50 @@
+{
+ "info": {"metagame": "gen9ou", "cutoff": 1825.0, "cutoff deviation": 0, "team type": null, "number of battles": 41234},
+ "data": {
+  "Great Tusk": {
+   "Raw count": 30123, "usage": 0.31234, "Viability Ceiling": [88, 1890, 1850, 1810],
+   "Abilities": {"protosynthesis": 9000.0},
+   "Items": {"boosterenergy": 3690.0, "leftovers": 2700.0, "rockyhelmet": 1800.0, "nothing": 810.0},
+   "Spreads": {"Jolly:0/252/4/0/0/252": 1710.0, "Impish:252/0/216/0/0/40": 1500.0, "Adamant:0/252/4/0/0/252": 900.0},
+   "Moves": {"headlongrush": 7920.0, "rapidspin": 7200.0, "icespinner": 5400.0, "knockoff": 6300.0, "stealthrock": 4500.0, "bulkup": 2700.0, "": 1980.0},
+   "Tera Types": {"steel": 2430.0, "ground": 1800.0, "water": 1620.0, "fire": 900.0, "nothing": 250.0},
+   "Happiness": {"255": 9000.0},
+   "Teammates": {"Kingambit": 3060.0, "Gholdengo": 2700.0, "Dragapult": 1900.0},
+   "Checks and Counters": {
+     "Corviknight": [520.0, 0.70, 0.02],
+     "Dragapult": [610.0, 0.62, 0.019],
+     "Gholdengo": [400.0, 0.55, 0.025]
+   }
+  },
+  "Kingambit": {
+   "Raw count": 28000, "usage": 0.29871, "Viability Ceiling": [90, 1900, 1860, 1820],
+   "Abilities": {"supremeoverlord": 8100.0, "defiant": 900.0},
+   "Items": {"leftovers": 4500.0, "blackglasses": 2700.0, "lumberry": 1800.0},
+   "Spreads": {"Adamant:252/252/0/0/4/0": 3600.0},
+   "Moves": {"kowtowcleave": 8800.0, "suckerpunch": 8600.0, "swordsdance": 7000.0, "ironhead": 6500.0, "lowkick": 2000.0},
+   "Tera Types": {"dark": 4500.0, "fairy": 2700.0, "flying": 1800.0},
+   "Teammates": {"Great Tusk": 3060.0, "Dragapult": 2500.0},
+   "Checks and Counters": {"Great Tusk": [700.0, 0.6, 0.02]}
+  },
+  "Dragapult": {
+   "Raw count": 21000, "usage": 0.20111,
+   "Abilities": {"infiltrator": 4000.0, "clearbody": 2000.0},
+   "Items": {"heavydutyboots": 3600.0, "choicespecs": 2400.0},
+   "Spreads": {"Timid:0/0/0/252/4/252": 3000.0},
+   "Moves": {"dracometeor": 5000.0, "shadowball": 5200.0, "uturn": 4000.0, "willowisp": 3000.0, "hex": 2500.0},
+   "Tera Types": {"ghost": 3000.0, "fairy": 3000.0},
+   "Teammates": {"Great Tusk": 1900.0, "Kingambit": 2500.0},
+   "Checks and Counters": {}
+  },
+  "Fakemon": {
+   "Raw count": 3, "usage": 0.00001,
+   "Abilities": {"madeupability": 1.0},
+   "Items": {},
+   "Spreads": {},
+   "Moves": {},
+   "Tera Types": {},
+   "Teammates": {},
+   "Checks and Counters": {}
+  }
+ }
+}

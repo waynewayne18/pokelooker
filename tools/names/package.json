@@ -1,0 +1,8 @@
+{
+  "name": "tracker-names",
+  "private": true,
+  "type": "module",
+  "description": "Regenerates src/Tracker.Core/Resources/names.json (id -> display name) from @pkmn/dex",
+  "scripts": { "generate": "node generate.mjs > ../../src/Tracker.Core/Resources/names.json" },
+  "dependencies": { "@pkmn/dex": "^0.11.3" }
+}

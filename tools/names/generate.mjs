@@ -1,0 +1,10 @@
+import {Dex} from '@pkmn/dex';
+const out = {species:{}, moves:{}, items:{}, abilities:{}, types:{}, natures:{}};
+for (const s of Dex.species.all()) out.species[s.id]=s.name;
+for (const m of Dex.moves.all()) out.moves[m.id]=m.name;
+for (const i of Dex.items.all()) out.items[i.id]=i.name;
+for (const a of Dex.abilities.all()) out.abilities[a.id]=a.name;
+for (const t of Dex.types.all()) out.types[t.id]=t.name;
+for (const n of Dex.natures.all()) out.natures[n.id]=n.name;
+out.items['nothing']='Nothing'; out.abilities['noability']='No Ability'; out.types['stellar']='Stellar';
+process.stdout.write(JSON.stringify(out));
