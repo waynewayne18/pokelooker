@@ -3,7 +3,6 @@ name: Deploy to Azure
 # Manual for now. Needs these repository secrets:
 #   AZURE_API_APP_NAME, AZURE_API_PUBLISH_PROFILE         (App Service for Tracker.Api)
 #   AZURE_FUNCTIONAPP_NAME, AZURE_FUNCTIONAPP_PUBLISH_PROFILE (Function App for Tracker.Ingest)
-#   TRACKER_CONNECTION_STRING                              (Azure Database for PostgreSQL, used to run migrations)
 # and the repository variable VITE_API_BASE (the API's public URL) for the frontend build.
 on:
   workflow_dispatch:
@@ -18,11 +17,6 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - run: dotnet test --configuration Release
-
-      - name: Apply database migrations
-        run: |
-          dotnet tool restore
-          dotnet ef database update --project src/Tracker.Data --connection "${{ secrets.TRACKER_CONNECTION_STRING }}"
 
       - name: Publish API
         run: dotnet publish src/Tracker.Api -c Release -o publish/api
