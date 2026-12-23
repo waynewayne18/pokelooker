@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -27,6 +28,8 @@ public class TrackerApiFactory : WebApplicationFactory<Program>
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<DbContextOptions<TrackerDbContext>>();
+            // EF Core 9+ keeps the provider setup in this service, so it has to go as well.
+            services.RemoveAll<IDbContextOptionsConfiguration<TrackerDbContext>>();
             services.RemoveAll<TrackerDbContext>();
             _connection.Open();
             services.AddDbContext<TrackerDbContext>(o => o.UseSqlite(_connection));

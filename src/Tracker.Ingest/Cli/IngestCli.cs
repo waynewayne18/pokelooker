@@ -8,10 +8,6 @@ namespace Tracker.Ingest.Cli;
 
 public static class IngestCli
 {
-    private static readonly string[] Commands = ["stats", "replays", "migrate", "help"];
-
-    public static bool IsCommand(string arg) => Commands.Contains(arg, StringComparer.OrdinalIgnoreCase);
-
     public static async Task<int> RunAsync(IServiceProvider root, string[] args)
     {
         using var scope = root.CreateScope();
@@ -68,7 +64,7 @@ public static class IngestCli
                       migrate                                   Apply database migrations
                       stats   [--month 2026-11 | --months 3] [--format gen9ou] [--cutoff 1825] [--force]
                       replays [--format gen9ou] [--pages 10] [--min-rating 1500]
-                    Without a command the app starts as an Azure Functions worker.
+                    The timer triggers run from the Tracker.Ingest project (Azure Functions).
                     """);
                 return 0;
         }

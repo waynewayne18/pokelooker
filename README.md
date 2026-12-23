@@ -77,7 +77,7 @@ Replays only show what was revealed during the battle, so full sets (exact EVs, 
 
 | Layer | Choice |
 |---|---|
-| Language | C# / .NET 8 |
+| Language | C# / .NET 10 |
 | API | ASP.NET Core minimal APIs |
 | Scheduled ingest | Azure Functions, isolated worker (timer triggers) |
 | Database | PostgreSQL with Entity Framework Core (Npgsql) |
@@ -92,7 +92,8 @@ Replays only show what was revealed during the battle, so full sets (exact EVs, 
 showdown-meta-tracker/
 ├── src/
 │   ├── Tracker.Api/          # ASP.NET Core REST API
-│   ├── Tracker.Ingest/       # Azure Functions + CLI: stats and replay ingest
+│   ├── Tracker.Ingest/       # Azure Functions (timer triggers) and the ingest services
+│   ├── Tracker.Ingest.Cli/   # Command line for one-off runs: stats, replays, migrate
 │   ├── Tracker.Core/         # Parsers, analytics, Showdown export, id -> name table
 │   └── Tracker.Data/         # EF Core DbContext and migrations
 ├── web/                      # React frontend
@@ -108,7 +109,7 @@ showdown-meta-tracker/
 
 ### Prerequisites
 
-- .NET 8 SDK
+- .NET 10 SDK
 - Node.js 20+
 - Docker (for the local database)
 - Azure Functions Core Tools v4 (only to run the timer triggers locally; the CLI below doesn't need it)
@@ -126,12 +127,12 @@ docker compose up -d
 # 3. Apply database migrations
 dotnet tool restore
 dotnet ef database update --project src/Tracker.Data --startup-project src/Tracker.Api
-#    (or: dotnet run --project src/Tracker.Ingest -- migrate)
+#    (or: dotnet run --project src/Tracker.Ingest.Cli -- migrate)
 
 # 4. Load some data
-dotnet run --project src/Tracker.Ingest -- stats --month 2026-11 --format gen9ou --cutoff 1825
-dotnet run --project src/Tracker.Ingest -- stats --months 3          # latest 3 months, for trends
-dotnet run --project src/Tracker.Ingest -- replays --format gen9ou --pages 10
+dotnet run --project src/Tracker.Ingest.Cli -- stats --month 2026-11 --format gen9ou --cutoff 1825
+dotnet run --project src/Tracker.Ingest.Cli -- stats --months 3          # latest 3 months, for trends
+dotnet run --project src/Tracker.Ingest.Cli -- replays --format gen9ou --pages 10
 
 # 5. Run the API (http://localhost:5000)
 dotnet run --project src/Tracker.Api
@@ -145,14 +146,14 @@ In development the API applies migrations on startup, and Vite proxies `/api/*` 
 ### Ingest CLI
 
 ```
-dotnet run --project src/Tracker.Ingest -- <command>
+dotnet run --project src/Tracker.Ingest.Cli -- <command>
 
   migrate                                   Apply database migrations
   stats   [--month 2026-11 | --months 3] [--format gen9ou,gen9uu] [--cutoff 1825] [--force]
   replays [--format gen9ou] [--pages 10] [--min-rating 1500]
 ```
 
-Without a command, `Tracker.Ingest` starts as an Azure Functions worker. To run the timer triggers locally, copy `src/Tracker.Ingest/local.settings.example.json` to `local.settings.json` and run `func start` in that folder.
+The timer triggers live in `Tracker.Ingest` (Azure Functions). To run them locally, copy `src/Tracker.Ingest/local.settings.example.json` to `local.settings.json` and run `func start` in that folder.
 
 ## Configuration
 

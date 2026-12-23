@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Command-line front end for the ingest code (stats, replays, migrate).
+    It lives apart from Tracker.Ingest because the Azure Functions SDK makes `dotnet run`
+    start `func`, which needs Azure Functions Core Tools.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Tracker.Ingest\Tracker.Ingest.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Tracker.Ingest\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
