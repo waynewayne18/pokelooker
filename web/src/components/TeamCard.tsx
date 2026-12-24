@@ -11,7 +11,7 @@ export function TeamCard({ format, group, showExport = true }: { format: string;
     try {
       const paste = await api.exportTeam(format, group.pokemon);
       await navigator.clipboard.writeText(paste);
-      setStatus('Copied as a Showdown paste');
+      setStatus('Copied. Sets use the most common choices for each Pokémon, so check them before you play.');
     } catch (e) {
       setStatus(`Couldn't copy: ${(e as Error).message}`);
     }

@@ -32,7 +32,7 @@ export function TeamsPage({ format }: { format: string }) {
       <Status state={state} empty={(d) => d.teams.length === 0}>
         {(d) => (
           <>
-            <p className="muted small">Full teams from team preview in {d.totalTeams.toLocaleString()} rated replays. Ties don't count toward win rate.</p>
+            <p className="muted small">From {d.totalTeams.toLocaleString()} teams seen in rated replays (two per battle). Ties don't count toward win rate.</p>
             <div className="stack">{d.teams.map((t) => <TeamCard key={t.key} format={format} group={t} />)}</div>
           </>
         )}

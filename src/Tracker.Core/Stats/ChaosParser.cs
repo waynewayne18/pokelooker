@@ -11,6 +11,12 @@ public static class ChaosParser
 {
     public const int DefaultTopEntries = 30;
 
+    /// <summary>
+    /// Raise this when a parser change should apply to months that are already imported:
+    /// the scheduled stats job re-imports any month stored with a lower version.
+    /// </summary>
+    public const int Version = 1;
+
     public static ChaosReport Parse(Stream json, int maxEntries = DefaultTopEntries)
     {
         using var doc = JsonDocument.Parse(json);
@@ -85,11 +91,19 @@ public static class ChaosParser
         if (!mon.TryGetProperty("Checks and Counters", out var obj) || obj.ValueKind != JsonValueKind.Object) return result;
         foreach (var p in obj.EnumerateObject())
         {
-            // [matchups, KO-or-switch probability, standard deviation]
-            if (p.Value.ValueKind != JsonValueKind.Array || p.Value.GetArrayLength() < 3) continue;
-            var n = p.Value[0].GetDouble();
-            var prob = p.Value[1].GetDouble();
-            var sd = p.Value[2].GetDouble();
+            // n = matchups, p = KO-or-switch probability, d = standard deviation.
+            // Files hold either {"n":..,"p":..,"d":..} or the same three numbers as an array.
+            double n, prob, sd;
+            if (p.Value.ValueKind == JsonValueKind.Object)
+            {
+                (n, prob, sd) = (GetNumber(p.Value, "n"), GetNumber(p.Value, "p"), GetNumber(p.Value, "d"));
+            }
+            else if (p.Value.ValueKind == JsonValueKind.Array && p.Value.GetArrayLength() >= 3)
+            {
+                (n, prob, sd) = (p.Value[0].GetDouble(), p.Value[1].GetDouble(), p.Value[2].GetDouble());
+            }
+            else continue;
+
             result.Add(new Counter(Names.Display(NameKind.Species, p.Name), Math.Round(prob - 4 * sd, 5), n));
         }
         return result.OrderByDescending(c => c.Score).Take(max).ToList();

@@ -11,9 +11,9 @@
    "Happiness": {"255": 9000.0},
    "Teammates": {"Kingambit": 3060.0, "Gholdengo": 2700.0, "Dragapult": 1900.0},
    "Checks and Counters": {
-     "Corviknight": [520.0, 0.70, 0.02],
-     "Dragapult": [610.0, 0.62, 0.019],
-     "Gholdengo": [400.0, 0.55, 0.025]
+     "Corviknight": {"n": 520.0, "p": 0.70, "d": 0.02},
+     "Dragapult": {"n": 610.0, "p": 0.62, "d": 0.019},
+     "Gholdengo": {"n": 400.0, "p": 0.55, "d": 0.025}
    }
   },
   "Kingambit": {

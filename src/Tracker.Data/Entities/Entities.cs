@@ -12,6 +12,8 @@ public class StatsMonth
     public int Cutoff { get; set; }
     public long Battles { get; set; }
     public DateTime ImportedAt { get; set; }
+    /// <summary>ChaosParser.Version at import time; older months are re-imported.</summary>
+    public int ParserVersion { get; set; }
     public List<PokemonUsage> Pokemon { get; set; } = [];
 }
 

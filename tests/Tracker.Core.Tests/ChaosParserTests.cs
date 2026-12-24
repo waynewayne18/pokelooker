@@ -52,6 +52,13 @@ public class ChaosParserTests
     }
 
     [Fact]
+    public void ReadsCountersWrittenAsArrays()
+    {
+        var counter = _report.Pokemon.Single(p => p.Name == "Kingambit").Counters.Single();
+        Assert.Equal(new Counter("Great Tusk", 0.52, 700), counter);
+    }
+
+    [Fact]
     public void KeepsUnknownNamesReadable()
     {
         var fake = _report.Pokemon.Single(p => p.Name == "Fakemon");

@@ -12,7 +12,7 @@ public enum ImportResult { Imported, AlreadyImported, NotPublished }
 
 public class StatsImporter(TrackerDbContext db, IStatsSource source, IOptions<IngestOptions> options, ILogger<StatsImporter> logger)
 {
-    /// <summary>Imports the most recent <see cref="IngestOptions.StatsMonths"/> months for every configured format, skipping ones already in the database.</summary>
+    /// <summary>Imports the most recent <see cref="IngestOptions.StatsMonths"/> months for every configured format, skipping ones already imported with the current parser.</summary>
     public async Task RunScheduledAsync(CancellationToken ct)
     {
         var o = options.Value;
@@ -26,7 +26,7 @@ public class StatsImporter(TrackerDbContext db, IStatsSource source, IOptions<In
     {
         format = ShowdownId.From(format);
         var existing = await db.StatsMonths.FirstOrDefaultAsync(s => s.Format == format && s.Month == month && s.Cutoff == cutoff, ct);
-        if (existing is not null && !force)
+        if (existing is not null && !force && existing.ParserVersion >= ChaosParser.Version)
         {
             logger.LogInformation("Stats {Format}-{Cutoff} {Month} already imported", format, cutoff, month);
             return ImportResult.AlreadyImported;
@@ -50,6 +50,7 @@ public class StatsImporter(TrackerDbContext db, IStatsSource source, IOptions<In
             Cutoff = cutoff,
             Battles = report.Battles,
             ImportedAt = DateTime.UtcNow,
+            ParserVersion = ChaosParser.Version,
             Pokemon = report.Pokemon.Select(ToEntity).ToList(),
         });
         await db.SaveChangesAsync(ct);

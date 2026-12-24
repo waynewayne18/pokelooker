@@ -50,7 +50,8 @@ export function PokemonPage({ format, name }: { format: string; name: string }) 
               <p className="muted small">How often it KOs or forces out {p.pokemon}, minus 4 standard deviations.</p>
             </section>
             <section className="card">
-              <h3>Most common set</h3>
+              <h3>Most common choices</h3>
+              <p className="muted small">The top item, ability, spread and moves, each picked separately. They may not come from one real set, so check it before you use it.</p>
               <pre className="paste">{p.export}</pre>
               <button onClick={async () => { await navigator.clipboard.writeText(p.export); setCopied(true); }}>
                 {copied ? 'Copied' : 'Copy for Showdown'}
