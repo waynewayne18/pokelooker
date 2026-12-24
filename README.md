@@ -1,5 +1,9 @@
 # Showdown Meta Tracker
 
+<img width="1470" height="831" alt="image" src="https://github.com/user-attachments/assets/c3375032-96f9-4c99-bf7c-b91b6bac32d3" />
+https://kind-mud-06798320f.6.azurestaticapps.net/#/gen9ou/usage
+domain name is WIP :)
+
 Track what's actually being played on Pokémon Showdown: the most popular Pokémon, their most common sets, and the full teams and cores that are winning on the ladder right now.
 
 Smogon's monthly usage stats tell you what was popular last month. This project combines those stats with recent high-ladder replays, so you can also see what's trending this week.
